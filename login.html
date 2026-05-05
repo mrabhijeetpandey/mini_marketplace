@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — Mini Marketplace</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<nav class="navbar">
+  <a href="/index.html" class="nav-brand">🛍️ MiniMarket</a>
+  <div class="nav-links">
+    <a href="/index.html" class="btn btn-outline btn-sm">Home</a>
+    <a href="/register.html" class="btn btn-sm btn-primary">Register</a>
+  </div>
+</nav>
+
+<div class="auth-page">
+  <div class="auth-card">
+    <h2>Welcome back 👋</h2>
+    <p class="subtitle">Sign in to your account to continue</p>
+
+    <form id="login-form" novalidate>
+      <div class="form-group">
+        <label for="login-email">Email Address</label>
+        <input type="email" id="login-email" placeholder="you@example.com" required autocomplete="email" />
+      </div>
+      <div class="form-group">
+        <label for="login-password">Password</label>
+        <div class="input-wrap">
+          <input type="password" id="login-password" placeholder="Your password" required autocomplete="current-password" />
+          <button type="button" class="toggle-password" data-target="login-password">👁️</button>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+    </form>
+
+    <div class="auth-footer">
+      Don't have an account? <a href="/register.html">Create one free</a>
+    </div>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/auth.js"></script>
+</body>
+</html>

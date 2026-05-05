@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Mini Marketplace</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<nav class="navbar">
+  <a href="/index.html" class="nav-brand">🛍️ MiniMarket</a>
+  <div class="nav-links">
+    <span id="nav-username" class="nav-username" style="display:none"></span>
+    <a href="/index.html" class="btn btn-outline btn-sm">Home</a>
+    <a href="/add-product.html" class="btn btn-sm btn-primary">+ Sell</a>
+    <button id="nav-logout" class="btn btn-sm btn-outline">Logout</button>
+    <a href="/login.html" id="nav-login" class="btn btn-outline btn-sm" style="display:none">Login</a>
+    <a href="/register.html" id="nav-register" class="btn btn-sm btn-primary" style="display:none">Register</a>
+    <a href="/dashboard.html" id="nav-dashboard" style="display:none"></a>
+  </div>
+</nav>
+
+<div class="dashboard-layout">
+  <!-- Sidebar -->
+  <aside class="dashboard-sidebar">
+    <div class="profile-summary">
+      <div class="profile-avatar-wrap" id="profile-avatar">
+        <div class="avatar-large">U</div>
+      </div>
+      <h3 id="profile-name">Loading...</h3>
+      <p style="font-size:0.82rem;color:var(--text2)" id="profile-email"></p>
+    </div>
+    <div class="dashboard-tabs">
+      <button class="dashboard-tab active" data-panel="panel-overview">📊 Overview</button>
+      <button class="dashboard-tab" data-panel="panel-listings">📦 My Listings</button>
+      <button class="dashboard-tab" data-panel="panel-wishlist">❤️ Wishlist</button>
+      <button class="dashboard-tab" data-panel="panel-profile">⚙️ Edit Profile</button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Overview Panel -->
+    <div class="dashboard-panel active" id="panel-overview">
+      <div class="panel-header">
+        <h2>Overview</h2>
+        <a href="/add-product.html" class="btn btn-sm btn-primary">+ New Listing</a>
+      </div>
+      <div class="stat-cards">
+        <div class="stat-card">
+          <div class="stat-value" id="listings-count">—</div>
+          <div class="stat-label">My Listings</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="wishlist-count">—</div>
+          <div class="stat-label">Wishlisted</div>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin-bottom:1rem;font-size:1rem;color:var(--text2)">Profile Info</h3>
+        <div style="background:var(--bg3);border-radius:12px;padding:1.25rem;display:grid;gap:0.75rem">
+          <div style="display:flex;gap:0.5rem"><span style="color:var(--text2);min-width:90px">📍 Location</span><span id="profile-location">—</span></div>
+          <div style="display:flex;gap:0.5rem"><span style="color:var(--text2);min-width:90px">📞 Phone</span><span id="profile-phone">—</span></div>
+          <div style="display:flex;gap:0.5rem"><span style="color:var(--text2);min-width:90px">💬 Bio</span><span id="profile-bio">—</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- My Listings Panel -->
+    <div class="dashboard-panel" id="panel-listings">
+      <div class="panel-header">
+        <h2>My Listings</h2>
+        <a href="/add-product.html" class="btn btn-sm btn-primary">+ Add New</a>
+      </div>
+      <div id="my-listings-grid" class="listings-grid">
+        <div class="loading-state"><div class="spinner-ring"></div></div>
+      </div>
+    </div>
+
+    <!-- Wishlist Panel -->
+    <div class="dashboard-panel" id="panel-wishlist">
+      <div class="panel-header"><h2>My Wishlist</h2></div>
+      <div id="wishlist-grid" class="listings-grid">
+        <div class="loading-state"><div class="spinner-ring"></div></div>
+      </div>
+    </div>
+
+    <!-- Edit Profile Panel -->
+    <div class="dashboard-panel" id="panel-profile">
+      <div class="panel-header"><h2>Edit Profile</h2></div>
+      <div class="add-product-card">
+        <div class="avatar-preview-wrap">
+          <img id="avatar-preview" src="https://via.placeholder.com/90x90/1a2235/00c2ff?text=U" alt="Avatar" />
+          <label for="avatar-input" class="btn btn-outline btn-sm" style="cursor:pointer">📷 Change Photo</label>
+        </div>
+        <form id="edit-profile-form" class="edit-profile-form" enctype="multipart/form-data">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="edit-name" name="name" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Phone</label>
+              <input type="tel" id="edit-phone" name="phone" />
+            </div>
+            <div class="form-group">
+              <label>Location</label>
+              <input type="text" id="edit-location" name="location" placeholder="City, State" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Bio</label>
+            <textarea id="edit-bio" name="bio" rows="3" maxlength="200" placeholder="Tell buyers about yourself..."></textarea>
+          </div>
+          <input type="file" id="avatar-input" name="avatar" accept="image/*" style="display:none" />
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </form>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/dashboard.js"></script>
+</body>
+</html>

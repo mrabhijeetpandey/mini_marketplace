@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details — Mini Marketplace</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+
+<body>
+  <nav class="navbar">
+    <a href="/index.html" class="nav-brand">🛍️ MiniMarket</a>
+    <div class="nav-links">
+      <span id="nav-username" style="display:none" class="nav-username"></span>
+      <a href="/index.html" class="btn btn-outline btn-sm">← Back</a>
+      <a href="/dashboard.html" id="nav-dashboard" class="btn btn-outline btn-sm" style="display:none">Dashboard</a>
+      <a href="/login.html" id="nav-login" class="btn btn-outline btn-sm">Login</a>
+      <a href="/register.html" id="nav-register" class="btn btn-sm btn-primary">Register</a>
+      <button id="nav-logout" class="btn btn-sm btn-outline" style="display:none">Logout</button>
+    </div>
+  </nav>
+
+  <div id="loading-state" class="loading-state">
+    <div class="spinner-ring"></div>
+    <p>Loading product...</p>
+  </div>
+
+  <div id="product-container"></div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">🛍️ MiniMarket</div>
+      <p class="footer-copy">© 2026 MiniMarket. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/product.js"></script>
+</body>
+
+</html>

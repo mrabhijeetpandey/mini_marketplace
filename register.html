@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — Mini Marketplace</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<nav class="navbar">
+  <a href="/index.html" class="nav-brand">🛍️ MiniMarket</a>
+  <div class="nav-links">
+    <a href="/index.html" class="btn btn-outline btn-sm">Home</a>
+    <a href="/login.html" class="btn btn-sm btn-primary">Login</a>
+  </div>
+</nav>
+
+<div class="auth-page">
+  <div class="auth-card">
+    <h2>Create Account 🚀</h2>
+    <p class="subtitle">Join thousands of buyers and sellers today</p>
+
+    <form id="register-form" novalidate>
+      <div class="form-group">
+        <label for="reg-name">Full Name</label>
+        <input type="text" id="reg-name" placeholder="John Doe" required minlength="2" />
+      </div>
+      <div class="form-group">
+        <label for="reg-email">Email Address</label>
+        <input type="email" id="reg-email" placeholder="you@example.com" required autocomplete="email" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="reg-phone">Phone (optional)</label>
+          <input type="tel" id="reg-phone" placeholder="+1 555 000 0000" />
+        </div>
+        <div class="form-group">
+          <label for="reg-location">Location (optional)</label>
+          <input type="text" id="reg-location" placeholder="City, State" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="reg-password">Password</label>
+        <div class="input-wrap">
+          <input type="password" id="reg-password" placeholder="Min. 6 characters" required minlength="6" />
+          <button type="button" class="toggle-password" data-target="reg-password">👁️</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="reg-confirm-password">Confirm Password</label>
+        <div class="input-wrap">
+          <input type="password" id="reg-confirm-password" placeholder="Repeat password" required />
+          <button type="button" class="toggle-password" data-target="reg-confirm-password">🙈</button>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+    </form>
+
+    <div class="auth-footer">
+      Already have an account? <a href="/login.html">Sign in</a>
+    </div>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/auth.js"></script>
+</body>
+</html>

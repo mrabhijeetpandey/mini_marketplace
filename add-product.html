@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sell a Product — Mini Marketplace</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<nav class="navbar">
+  <a href="/index.html" class="nav-brand">🛍️ MiniMarket</a>
+  <div class="nav-links">
+    <span id="nav-username" class="nav-username" style="display:none"></span>
+    <a href="/index.html" class="btn btn-outline btn-sm">Home</a>
+    <a href="/dashboard.html" id="nav-dashboard" class="btn btn-outline btn-sm" style="display:none">Dashboard</a>
+    <a href="/login.html" id="nav-login" class="btn btn-outline btn-sm">Login</a>
+    <a href="/register.html" id="nav-register" class="btn btn-sm btn-primary">Register</a>
+    <button id="nav-logout" class="btn btn-sm btn-outline" style="display:none">Logout</button>
+  </div>
+</nav>
+
+<div class="add-product-page">
+  <div style="margin-bottom:1.5rem">
+    <h1 id="page-title" style="font-size:1.8rem;font-weight:800">List a Product 🏷️</h1>
+    <p style="color:var(--text2);margin-top:0.3rem">Fill in the details below to list your item for sale.</p>
+  </div>
+
+  <div class="add-product-card">
+    <form id="product-form" enctype="multipart/form-data" novalidate>
+
+      <div class="form-group">
+        <label for="p-title">Product Title *</label>
+        <input type="text" id="p-title" name="title" placeholder="e.g. iPhone 14 Pro Max - 256GB" required maxlength="100" />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="p-price">Price (USD) *</label>
+          <input type="number" id="p-price" name="price" placeholder="0.00" min="0" step="0.01" required />
+        </div>
+        <div class="form-group">
+          <label for="p-category">Category *</label>
+          <select id="p-category" name="category" required>
+            <option value="">Select category...</option>
+            <option>Electronics</option>
+            <option>Clothing &amp; Fashion</option>
+            <option>Home &amp; Garden</option>
+            <option>Sports &amp; Outdoors</option>
+            <option>Books &amp; Media</option>
+            <option>Vehicles</option>
+            <option>Toys &amp; Games</option>
+            <option>Health &amp; Beauty</option>
+            <option>Furniture</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="p-condition">Condition</label>
+        <select id="p-condition" name="condition">
+          <option value="New">New</option>
+          <option value="Like New">Like New</option>
+          <option value="Good" selected>Good</option>
+          <option value="Fair">Fair</option>
+          <option value="Poor">Poor</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="p-description">Description *</label>
+        <textarea id="p-description" name="description" rows="5" placeholder="Describe your product — condition, features, reason for selling..." required minlength="10" maxlength="2000" style="resize:vertical"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Product Images (up to 5)</label>
+        <div class="image-upload-area" onclick="document.getElementById('p-images').click()">
+          <div style="font-size:2.5rem">📸</div>
+          <p>Click to upload images (JPEG, PNG, WebP — max 5MB each)</p>
+        </div>
+        <input type="file" id="p-images" name="images" accept="image/*" multiple style="display:none" />
+        <div id="image-previews" class="image-previews"></div>
+      </div>
+
+      <div style="display:flex;gap:1rem;margin-top:0.5rem">
+        <button type="submit" id="submit-btn" class="btn btn-primary">🚀 Publish Listing</button>
+        <a href="/dashboard.html" class="btn btn-outline">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  if (!isLoggedIn()) {
+    window.location.href = '/login.html?redirect=/add-product.html';
+    return;
+  }
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const editId = urlParams.get('edit');
+
+  if (editId) {
+    document.getElementById('page-title').textContent = 'Edit Listing ✏️';
+    document.getElementById('submit-btn').textContent = '💾 Save Changes';
+    loadProductForEdit(editId);
+  }
+
+  // Image preview
+  document.getElementById('p-images').addEventListener('change', (e) => {
+    const preview = document.getElementById('image-previews');
+    preview.innerHTML = '';
+    Array.from(e.target.files).slice(0, 5).forEach((file) => {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const div = document.createElement('div');
+        div.className = 'image-preview';
+        div.innerHTML = `<img src="${ev.target.result}" alt="preview">`;
+        preview.appendChild(div);
+      };
+      reader.readAsDataURL(file);
+    });
+  });
+
+  // Form submit
+  document.getElementById('product-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('submit-btn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Publishing...';
+
+    const formData = new FormData(e.target);
+
+    try {
+      if (editId) {
+        await Products.update(editId, formData);
+        showToast('Listing updated! ✅', 'success');
+      } else {
+        await Products.create(formData);
+        showToast('Product listed successfully! 🎉', 'success');
+      }
+      setTimeout(() => { window.location.href = '/dashboard.html'; }, 1000);
+    } catch (err) {
+      showToast(err.message || 'Failed to save listing.', 'error');
+      btn.disabled = false;
+      btn.innerHTML = editId ? '💾 Save Changes' : '🚀 Publish Listing';
+    }
+  });
+});
+
+async function loadProductForEdit(id) {
+  try {
+    const result = await Products.getById(id);
+    const p = result.data;
+    document.getElementById('p-title').value = p.title;
+    document.getElementById('p-price').value = p.price;
+    document.getElementById('p-category').value = p.category;
+    document.getElementById('p-condition').value = p.condition;
+    document.getElementById('p-description').value = p.description;
+  } catch {
+    showToast('Could not load product for editing.', 'error');
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Marketplace — Buy & Sell Online</title>
+  <meta name="description" content="Buy and sell products online. Browse thousands of listings or create your own." />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <a href="/index.html" class="nav-brand">🛍️ MiniMarket</a>
+  <div class="nav-links">
+    <span id="nav-username" style="display:none"></span>
+    <a href="/index.html" class="btn btn-outline btn-sm">Home</a>
+    <a href="/dashboard.html" id="nav-dashboard" class="btn btn-outline btn-sm" style="display:none">Dashboard</a>
+    <a href="/add-product.html" id="nav-sell" class="btn btn-sm btn-primary" style="display:none">+ Sell</a>
+    <a href="/login.html" id="nav-login" class="btn btn-outline btn-sm">Login</a>
+    <a href="/register.html" id="nav-register" class="btn btn-sm btn-primary">Register</a>
+    <button id="nav-logout" class="btn btn-sm btn-outline" style="display:none">Logout</button>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <h1>Your Local <span>Marketplace</span><br>Buy &amp; Sell Anything</h1>
+  <p>Discover thousands of products from sellers in your area. List your items in minutes.</p>
+  <div class="hero-btns">
+    <a href="#products" class="btn btn-primary">Browse Products</a>
+    <a href="/add-product.html" class="btn btn-outline" id="hero-sell-btn">Start Selling</a>
+  </div>
+</section>
+
+<!-- Filter Bar -->
+<div class="filter-bar">
+  <input type="search" id="search-input" placeholder="🔍 Search products..." />
+  <select id="filter-category">
+    <option value="">All Categories</option>
+  </select>
+  <div class="price-range">
+    <input type="number" id="filter-min-price" placeholder="Min $" min="0" />
+    <span>—</span>
+    <input type="number" id="filter-max-price" placeholder="Max $" min="0" />
+    <button class="btn btn-sm btn-outline" id="apply-price">Apply</button>
+  </div>
+  <select id="sort-select">
+    <option value="-createdAt">Newest First</option>
+    <option value="price-asc">Price: Low → High</option>
+    <option value="price-desc">Price: High → Low</option>
+    <option value="oldest">Oldest First</option>
+  </select>
+  <button class="btn btn-sm btn-outline" id="clear-filters">✕ Clear</button>
+</div>
+
+<!-- Products Section -->
+<main id="products" class="section">
+  <div class="section-header">
+    <h2 class="section-title">Latest Listings</h2>
+    <a href="/add-product.html" class="btn btn-sm btn-primary" id="list-item-btn">+ List an Item</a>
+  </div>
+
+  <div id="loading-state" class="loading-state">
+    <div class="spinner-ring"></div>
+    <p>Loading products...</p>
+  </div>
+
+  <div id="empty-state" class="empty-state" style="display:none">
+    <div class="empty-icon">🔍</div>
+    <h3>No products found</h3>
+    <p>Try adjusting your search or filters.</p>
+    <button class="btn btn-outline" id="clear-filters-empty">Clear Filters</button>
+  </div>
+
+  <div id="products-grid" class="products-grid"></div>
+  <div id="pagination"></div>
+</main>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">🛍️ MiniMarket</div>
+    <div class="footer-links">
+      <a href="/index.html">Home</a>
+      <a href="/login.html">Login</a>
+      <a href="/register.html">Register</a>
+      <a href="/dashboard.html">Dashboard</a>
+    </div>
+    <p class="footer-copy">© 2026 MiniMarket. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="/js/api.js"></script>
+<script src="/js/marketplace.js"></script>
+<script>
+  // Show sell button if logged in
+  document.addEventListener('DOMContentLoaded', () => {
+    if (isLoggedIn()) {
+      const s = document.getElementById('nav-sell');
+      if (s) s.style.display = 'inline-flex';
+    }
+    const clearEmpty = document.getElementById('clear-filters-empty');
+    if (clearEmpty) clearEmpty.addEventListener('click', () => document.getElementById('clear-filters').click());
+  });
+</script>
+</body>
+</html>
